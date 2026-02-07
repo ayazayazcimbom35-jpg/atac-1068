@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATACI1068 | Resmi Web Sitesi</title>
+    <style>
+        /* Genel Ayarlar */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #050505; /* Daha derin bir siyah */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigasyon */
+        nav {
+            background: #000;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 2px solid #ff0000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+
+        /* Banner (Resimsiz, Saf Siyah & Kırmızı) */
+        .hero {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #000;
+            border-bottom: 3px solid #ff0000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Arka plana ince bir detay: Kırmızı duman efekti */
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, rgba(0,0,0,0) 70%);
+            animation: move 10s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(-25%, -25%); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .hero h1 { 
+            font-size: 5rem; 
+            color: #ff0000; 
+            text-shadow: 0 0 20px #ff0000; 
+            margin-bottom: 10px;
+            z-index: 1;
+            letter-spacing: 5px;
+        }
+        .hero p { 
+            font-size: 1.4rem; 
+            color: #fff; 
+            font-style: italic; 
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+
+        h2 {
+            border-left: 5px solid #ff0000;
+            padding-left: 15px;
+            text-transform: uppercase;
+            margin: 40px 0 20px 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Owners */
+        .owners-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .owner-card {
+            background: #111;
+            padding: 15px 25px;
+            border-radius: 5px;
+            border: 1px solid #222;
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .owner-card:hover { 
+            border-color: #ff0000; 
+            transform: translateY(-5px); 
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+        }
+
+        /* Hakkımızda */
+        .about-box {
+            background: #0d0d0d;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #1a1a1a;
+            box-shadow: inset 0 0 10px #000;
+        }
+        .tag-info { 
+            color: #ff0000; 
+            font-weight: bold; 
+            font-size: 1.6rem; 
+            margin-top: 20px; 
+            display: block; 
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        /* Blacklist Tablosu */
+        .blacklist-container {
+            background: #000;
+            border: 1px solid #222;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #ff0000; color: white; padding: 18px; text-align: left; text-transform: uppercase; }
+        td { padding: 15px 18px; border-bottom: 1px solid #111; font-family: 'Courier New', Courier, monospace; color: #ddd; }
+        tr:hover { background: #0a0000; } /* Hover yapınca çok hafif kırmızılaşır */
+        .reason-code { color: #ff0000; font-weight: bold; }
+
+        /* Kodlar Listesi */
+        .codes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+            background: #080808;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px dashed #333;
+        }
+        .code-item { color: #aaa; font-size: 0.95rem; }
+        .code-item b { color: #ff0000; margin-right: 5px; }
+
+        /* Discord Butonu */
+        .discord-btn {
+            display: inline-block;
+            background: #fff; /* Beyaz buton daha çok dikkat çeker */
+            color: #000;
+            padding: 20px 50px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.3rem;
+            transition: 0.3s;
+            margin: 30px 0;
+            text-transform: uppercase;
+        }
+        .discord-btn:hover { 
+            background: #ff0000; 
+            color: #fff; 
+            transform: scale(1.05); 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.6); 
+        }
+
+        footer { text-align: center; padding: 60px; color: #444; font-size: 0.9rem; border-top: 1px solid #111; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#home">Ana Sayfa</a>
+    <a href="#links">Bağlantılar</a>
+    <a href="#blacklist">Karaliste</a>
+</nav>
+
+<header class="hero" id="home">
+    <h1>ATACI1068</h1>
+    <p>"Sessizce gelir, iz bırakırız."</p>
+</header>
+
+<div class="container">
+    
+    <section>
+        <h2>Kurucular (Owner)</h2>
+        <div class="owners-list">
+            <div class="owner-card">Vasetion</div>
+            <div class="owner-card">Walen</div>
+            <div class="owner-card">Rick</div>
+            <div class="owner-card">Yunus</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Hakkımızda</h2>
+        <div class="about-box">
+            <p>Biz <b>Mesuttv44</b> tarzı bir sunucuyuz. Burada kurallar keskindir, ortam illegaldir. Kaos ve sert düzene alışık olmayanların <b>ATACI1068</b> çatısı altında barınması önerilmez.</p>
+            <span class="tag-info">TAGIMIZ: 1068</span>
+        </div>
+    </section>
+
+    <section id="links" style="text-align: center; padding: 40px 0;">
+        <h2>Linkler</h2>
+        <p style="margin-bottom: 10px;">Aramıza katılmak için resmi Discord kapımız:</p>
+        <a href="https://discord.gg/72XQEyaY" class="discord-btn" target="_blank">Discord'a Giriş Yap</a>
+    </section>
+
+    <section id="blacklist">
+        <h2 style="color: #ff0000;">KARALİSTE (BLACKLIST)</h2>
+        <div class="blacklist-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hedef</th>
+                        <th>Sebep Kodları</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>_team_suicasder_</td><td>-</td></tr>
+                    <tr><td>Mertcan</td><td>-</td></tr>
+                    <tr><td>Umut</td><td>-</td></tr>
+                    <tr><td>Raizer</td><td>-</td></tr>
+                    <tr><td>Drex</td><td>-</td></tr>
+                    <tr><td>Koyzer (Askeri Kamp İti)</td><td>-</td></tr>
+                    <tr><td>burakefe01362</td><td class="reason-code">(1), (5)</td></tr>
+                    <tr><td>kaptanefe</td><td class="reason-code">(10, 8)</td></tr>
+                    <tr><td>ayazblokya</td><td class="reason-code">(8)</td></tr>
+                    <tr><td>Rasy</td><td class="reason-code">(2, 5, 3, 10, 8, 10)</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 style="margin-top: 30px; text-transform: uppercase;">[ Kara Liste Kodları ]</h3>
+        <div class="codes-grid">
+            <div class="code-item"><b>(1)</b> Reklam / Adam Çekmek</div>
+            <div class="code-item"><b>(2)</b> Ölmüşlerine Küfür</div>
+            <div class="code-item"><b>(3)</b> Abuse / Admin Abuse</div>
+            <div class="code-item"><b>(4)</b> Dolandırıcılık</div>
+            <div class="code-item"><b>(5)</b> İhanet</div>
+            <div class="code-item"><b>(6)</b> Panel Tehdit (Yetkililere)</div>
+            <div class="code-item"><b>(7)</b> ATACI'nın Adını Kötülemek</div>
+            <div class="code-item"><b>(8)</b> Rol dilenmek / Yetki Dilenmek</div>
+            <div class="code-item"><b>(9)</b> Panel ile bilgileri yaymak</div>
+            <div class="code-item"><b>(10)</b> Diğer Sebepler</div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    &copy; 2024 ATACI1068 - "Adaletin bittiği yerde biz başlarız."
+</footer>
+
+</body>
+</html>
